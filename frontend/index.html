@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS Automation — Control Center</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="logo">⚡ CS Automation</span>
+      <span class="ws-status" id="wsStatus">● Connecting…</span>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-ghost" onclick="openIngestModal()">+ New Ticket</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- LEFT: Ticket list -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span>Tickets</span>
+        <div class="filter-tabs">
+          <button class="tab active" data-filter="all" onclick="setFilter('all', this)">All</button>
+          <button class="tab" data-filter="New" onclick="setFilter('New', this)">New</button>
+          <button class="tab" data-filter="Pending Review" onclick="setFilter('Pending Review', this)">Review</button>
+          <button class="tab" data-filter="Resolved" onclick="setFilter('Resolved', this)">Done</button>
+        </div>
+      </div>
+      <div class="ticket-list" id="ticketList">
+        <div class="empty-state">Loading tickets…</div>
+      </div>
+    </aside>
+
+    <!-- CENTER: Pipeline + ticket detail -->
+    <main class="main-panel">
+      <div class="pipeline-container glass">
+        <div class="pipeline-title">Pipeline</div>
+        <div class="pipeline-nodes">
+          <div class="p-node" id="pn-ingest">
+            <div class="p-node-icon">📥</div>
+            <div class="p-node-label">Ingest</div>
+          </div>
+          <div class="p-arrow">→</div>
+          <div class="p-node" id="pn-classify">
+            <div class="p-node-icon">🔍</div>
+            <div class="p-node-label">Classify</div>
+          </div>
+          <div class="p-arrow">→</div>
+          <div class="p-node" id="pn-retrieve">
+            <div class="p-node-icon">📚</div>
+            <div class="p-node-label">Retrieve</div>
+          </div>
+          <div class="p-arrow">→</div>
+          <div class="p-node" id="pn-draft">
+            <div class="p-node-icon">✍️</div>
+            <div class="p-node-label">Draft</div>
+          </div>
+          <div class="p-arrow">→</div>
+          <div class="p-node" id="pn-send">
+            <div class="p-node-icon">📤</div>
+            <div class="p-node-label">Send</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket-detail glass" id="ticketDetail">
+        <div class="empty-state">← Select a ticket to inspect</div>
+      </div>
+    </main>
+
+    <!-- RIGHT: HITL editor -->
+    <aside class="hitl-panel" id="hitlPanel">
+      <div class="hitl-header">Human Review</div>
+      <div class="hitl-content" id="hitlContent">
+        <div class="empty-state">No ticket selected for review.</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Ingest modal -->
+  <div class="modal-overlay" id="ingestModal" onclick="closeIngestModal(event)">
+    <div class="modal glass">
+      <h3>New Support Ticket</h3>
+      <label>Customer Message</label>
+      <textarea id="ingestMessage" rows="5" placeholder="Enter customer message…"></textarea>
+      <label>Source</label>
+      <select id="ingestSource">
+        <option value="email">Email</option>
+        <option value="chat">Chat</option>
+        <option value="api">API</option>
+      </select>
+      <label>Customer ID (optional)</label>
+      <input type="number" id="ingestCustomerId" placeholder="Leave blank for anonymous" />
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeIngestModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitIngest()">Submit Ticket</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
